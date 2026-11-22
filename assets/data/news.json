@@ -116,7 +116,7 @@
     "link_type": "file",
     "file_type": "jpg"
   },
-  	{
+	{
     "id": 10,
     "category": "notice",
     "publish_date": "2026-10-31",
@@ -125,6 +125,42 @@
     "summary": "Career oppurnities on various positions are open till Nov 16, 2026 at Janashakti SACCOS.",
     "summary_ne": "जनशक्ति साकोसमा यही २०८३ कार्तिक ३० गतेसम्मका लागि विभिन्न पदमा आवेदन अवसर खुला रहेको छ।",
     "link": "assets/uploads/vacancy/Vacancy_2083_20830714.pdf",
+    "link_type": "file",
+    "file_type": "pdf"
+  },
+	{
+    "id": 11,
+    "category": "notice",
+    "publish_date": "2026-11-12",
+    "headline": "12th AGM Notice",
+    "headline_ne": "१२ औँ वार्षिक साधारण सम्बन्धमा",
+    "summary": "Important Notice regarding the details of upcoming 12th AGM.",
+    "summary_ne": "संस्थाको १२ औँ वार्षिक साधारण सभा बारे जरुरी सूचना।",
+    "link": "assets/uploads/notices/AGM_2083_Notice.jpg",
+    "link_type": "file",
+    "file_type": "jpg"
+  },
+	{
+    "id": 12,
+    "category": "notice",
+    "publish_date": "2026-11-17",
+    "headline": "Results Published for Market Representative",
+    "headline_ne": "बजार प्रतिनिधि पदको नतिजा प्रकाशन",
+    "summary": "Final result after conducting all scheduled examinations for post of Market Representative has been published.",
+    "summary_ne": "बजार प्रतिनिधि पदको पदपूर्तिका लागि सम्पन्न गरिएको सम्पूर्ण परीक्षाहरू पश्चात प्राप्त अन्तिम नतिजा प्रकाशन गरिएको छ।",
+    "link": "assets/uploads/vacancy/Result_Collector_2083.pdf",
+    "link_type": "file",
+    "file_type": "pdf"
+  },
+	{
+    "id": 13,
+    "category": "notice",
+    "publish_date": "2026-11-21",
+    "headline": "Results Published for Assistant Accountant",
+    "headline_ne": "सह‍-लेखापाल पदको नतिजा प्रकाशन",
+    "summary": "Final result after conducting all scheduled examinations for post of Assistant Accountant has been published.",
+    "summary_ne": "सह-लेखापाल पदको पदपूर्तिका लागि सम्पन्न गरिएको सम्पूर्ण परीक्षाहरू पश्चात प्राप्त अन्तिम नतिजा प्रकाशन गरिएको छ।",
+    "link": "assets/uploads/vacancy/Result_Assistant_Accountant_2083.pdf",
     "link_type": "file",
     "file_type": "pdf"
   }

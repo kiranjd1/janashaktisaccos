@@ -2,8 +2,8 @@ let vacanciesData = [];
 let vacanciesLang = "en";
 
 function getVacancyText(vacancy, key, lang) {
-  if (lang === "ne" && (vacancy[`${key}_ne`] || vacancy[`${key}_np`])) {
-    return vacancy[`${key}_ne`] || vacancy[`${key}_np`];
+  if (lang === "ne" && (vacancy[`${key}_ne`])) {
+    return vacancy[`${key}_ne`];
   }
   return vacancy[key] || "";
 }
