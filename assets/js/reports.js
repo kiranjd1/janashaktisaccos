@@ -1,7 +1,7 @@
 /**
  * Dynamic Reports Loader
  * Loads reports from /assets/data/reports.json and renders them by category.
- * Opens reports (image or PDF) in a modal viewer, similar to the notice viewer.
+ * Opens images in a modal viewer and annual PDFs in a new tab.
  */
 
 let reportsData = null;
@@ -55,9 +55,14 @@ function renderReports(category) {
     const iconClass = isPdf ? 'fas fa-file-pdf' : 'fas fa-file-image';
     const filePath = report.file_path;
     const fileType = report.file_type;
+    const opensInNewTab = category === 'annual' && isPdf;
+    const cardOpen = opensInNewTab
+      ? `<a class="report-item" href="${filePath}" target="_blank" rel="noopener noreferrer">`
+      : `<div class="report-item" onclick="openReportModal('${filePath}', '${fileType}')">`;
+    const cardClose = opensInNewTab ? '</a>' : '</div>';
 
     return `
-      <div class="report-item" onclick="openReportModal('${filePath}', '${fileType}')">
+      ${cardOpen}
         <img src="${thumb}" alt="${report.title}" class="report-image" loading="lazy"
              onerror="this.src='assets/images/pdf-placeholder.jpg'">
         <div class="report-caption">
@@ -69,7 +74,7 @@ function renderReports(category) {
             <p class="report-date">${formatDate(report.publish_date)}</p>
           </div>
         </div>
-      </div>
+      ${cardClose}
     `;
   }).join('');
 }

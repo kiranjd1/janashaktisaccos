@@ -183,6 +183,15 @@
       "thumbnail": "assets/uploads/pdf-thumbnails/annual-2080-81.jpg",
       "file_type": "pdf",
       "publish_date": "2024-08-01"
+    },
+		{
+      "id": "a2",
+      "title": "Annual Report, 2082/83",
+      "title_np": "वार्षिक प्रतिवेदन, २०८२/८३",
+      "file_path": "assets/uploads/reports/annual/agm-12-2083.pdf",
+      "thumbnail": "assets/uploads/pdf-thumbnails/annual-2082-83.jpg",
+      "file_type": "pdf",
+      "publish_date": "2026-11-29"
     }
   ]
 }
