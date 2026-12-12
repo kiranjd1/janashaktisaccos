@@ -1,5 +1,6 @@
 let vacanciesData = [];
 let vacanciesLang = "en";
+let vacanciesStatus = "active";
 
 function getVacancyText(vacancy, key, lang) {
   if (lang === "ne" && (vacancy[`${key}_ne`] || vacancy[`${key}_np`])) {
@@ -21,36 +22,70 @@ function formatVacancyDate(value, lang) {
   });
 }
 
-function createNoticeCell(vacancy, lang) {
+function createDocumentLink(vacancy, lang, url, label, description, fallbackText = "—") {
   const cell = document.createElement("td");
-  const noticeDescription = getVacancyText(vacancy, "notice", lang);
-  const noticeUrl = vacancy.notice_url;
 
-  if (!noticeUrl) {
-    cell.textContent = getVacancyText(vacancy, "notice", lang) || "—";
+  if (!url) {
+    cell.textContent = fallbackText;
     return cell;
   }
 
   try {
-    const safeUrl = new URL(noticeUrl, window.location.href);
+    const safeUrl = new URL(url, window.location.href);
     const allowedProtocols = ["http:", "https:"];
     if (window.location.protocol === "file:") allowedProtocols.push("file:");
-    if (!allowedProtocols.includes(safeUrl.protocol)) throw new Error("Unsupported notice URL");
+    if (!allowedProtocols.includes(safeUrl.protocol)) throw new Error("Unsupported document URL");
 
     const link = document.createElement("a");
     link.className = "vacancy-notice-link";
     link.href = safeUrl.href;
     link.target = "_blank";
     link.rel = "noopener noreferrer";
-    link.textContent = lang === "ne" ? "हेर्नुहोस्" : "View";
-    link.title = noticeDescription || (lang === "ne" ? "सूचना हेर्नुहोस्" : "View notice PDF");
-    link.setAttribute("aria-label", `${lang === "ne" ? "सूचना हेर्नुहोस्" : "View notice"}${vacancy.vacancy_no ? ` ${vacancy.vacancy_no}` : ""}`);
+    link.textContent = label;
+    link.title = description || label;
+    link.setAttribute("aria-label", `${label}${vacancy.vacancy_no ? ` ${vacancy.vacancy_no}` : ""}`);
     cell.appendChild(link);
   } catch (error) {
-    cell.textContent = getVacancyText(vacancy, "notice", lang) || "—";
+    cell.textContent = fallbackText;
   }
 
   return cell;
+}
+
+function createScheduleCell(vacancy, lang) {
+  const cell = document.createElement("td");
+  const links = [
+    { url: vacancy.schedule_url, label: lang === "ne" ? "कार्यतालिका" : "Schedule" },
+    { url: vacancy.syllabus_url, label: lang === "ne" ? "पाठ्यक्रम" : "Syllabus" },
+    { url: vacancy.schedule_syllabus_url, label: lang === "ne" ? "कार्यतालिका / पाठ्यक्रम" : "Schedule / Syllabus" }
+  ].filter((item) => item.url);
+
+  if (links.length === 0) {
+    cell.textContent = "—";
+    return cell;
+  }
+
+  links.forEach((item, index) => {
+    if (index > 0) cell.appendChild(document.createTextNode(" / "));
+    const linkCell = createDocumentLink(vacancy, lang, item.url, item.label, item.label);
+    cell.appendChild(linkCell.firstChild);
+  });
+  return cell;
+}
+
+function isPastVacancy(vacancy) {
+  const status = String(vacancy.status || "").trim().toLowerCase();
+  if (["active", "open"].includes(status)) return false;
+  if (["past", "closed", "expired"].includes(status)) return true;
+
+  const endDate = String(vacancy.open_till || "");
+  const match = endDate.match(/^(\d{4})-(\d{2})-(\d{2})$/);
+  if (!match) return false;
+
+  const end = new Date(Number(match[1]), Number(match[2]) - 1, Number(match[3]));
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  return !Number.isNaN(end.getTime()) && end < today;
 }
 
 function renderVacancies(lang = "en", message = "") {
@@ -58,20 +93,29 @@ function renderVacancies(lang = "en", message = "") {
   if (!tableBody) return;
 
   tableBody.replaceChildren();
-  if (message || vacanciesData.length === 0) {
+  document.querySelectorAll(".vacancy-filter").forEach((button) => {
+    const isSelected = button.dataset.vacancyStatus === vacanciesStatus;
+    button.classList.toggle("active", isSelected);
+    button.setAttribute("aria-pressed", String(isSelected));
+  });
+
+  const vacancies = vacanciesData.filter((vacancy) =>
+    vacanciesStatus === "past" ? isPastVacancy(vacancy) : !isPastVacancy(vacancy)
+  );
+  if (message || vacancies.length === 0) {
     const row = document.createElement("tr");
     const cell = document.createElement("td");
     cell.className = "vacancies-message";
-    cell.colSpan = 5;
+    cell.colSpan = 7;
     cell.textContent = message || (lang === "ne"
-      ? "हाल कुनै रिक्त पद उपलब्ध छैन। कृपया पछि पुनः हेर्नुहोस्।"
-      : "There are no current vacancies. Please check again later.");
+      ? vacanciesStatus === "past" ? "कुनै पुराना रिक्त पद उपलब्ध छैनन्।" : "हाल कुनै खुला रिक्त पद उपलब्ध छैन।"
+      : vacanciesStatus === "past" ? "There are no past vacancies." : "There are no active vacancies at this time.");
     row.appendChild(cell);
     tableBody.appendChild(row);
     return;
   }
 
-  vacanciesData.forEach((vacancy) => {
+  vacancies.forEach((vacancy) => {
     const row = document.createElement("tr");
     const cells = [
       vacancy.vacancy_no || "—",
@@ -85,13 +129,35 @@ function renderVacancies(lang = "en", message = "") {
       cell.textContent = value;
       row.appendChild(cell);
     });
-    row.appendChild(createNoticeCell(vacancy, lang));
+    row.appendChild(createScheduleCell(vacancy, lang));
+    row.appendChild(createDocumentLink(
+      vacancy,
+      lang,
+      vacancy.notice_url,
+      lang === "ne" ? "हेर्नुहोस्" : "View",
+      lang === "ne" ? "सूचना हेर्नुहोस्" : "View notice PDF",
+      getVacancyText(vacancy, "notice", lang) || "—"
+    ));
+    row.appendChild(createDocumentLink(
+      vacancy,
+      lang,
+      vacancy.result_url || vacancy.result,
+      lang === "ne" ? "हेर्नुहोस्" : "View",
+      lang === "ne" ? "नतिजा हेर्नुहोस्" : "View results PDF"
+    ));
     tableBody.appendChild(row);
   });
 }
 
 function setupVacancyLanguageSync() {
   document.body.addEventListener("click", (event) => {
+    const filter = event.target.closest(".vacancy-filter[data-vacancy-status]");
+    if (filter) {
+      vacanciesStatus = filter.dataset.vacancyStatus;
+      renderVacancies(vacanciesLang);
+      return;
+    }
+
     const button = event.target.closest(".lang-btn[data-lang]");
     if (!button) return;
 

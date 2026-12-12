@@ -23,6 +23,10 @@
       <div class="job-vacancy">
         <h1 data-en="Job Opportunities at Janashakti Saving and Credit Cooperative Society Ltd." data-ne="जनशक्ति बचत तथा ऋण सहकारी संस्था लिमिटेडमा रोजगारीका अवसरहरू">Job Opportunities at Janashakti Saving and Credit Cooperative Society Ltd.</h1>
         <p class="jobs-intro" data-en="Explore our current vacancies and notice details below." data-ne="हाम्रा हालका रिक्त पद तथा सूचनाको विवरण तल हेर्नुहोस्।">Explore our current vacancies and notice details below.</p>
+        <div class="vacancy-filters" role="group" aria-label="Filter vacancies">
+          <button type="button" class="vacancy-filter active" data-vacancy-status="active" aria-pressed="true" data-en="Active / Open" data-ne="खुला / सक्रिय">Active / Open</button>
+          <button type="button" class="vacancy-filter" data-vacancy-status="past" aria-pressed="false" data-en="Past Vacancies" data-ne="पुराना रिक्त पद">Past Vacancies</button>
+        </div>
         <div class="vacancy-table-wrap">
           <table class="vacancy-table">
             <thead>
@@ -31,11 +35,13 @@
                 <th scope="col" data-en="Post" data-ne="पद">Post</th>
                 <th scope="col" data-en="Open From" data-ne="खुल्ने मिति">Open From</th>
                 <th scope="col" data-en="Open Till" data-ne="अन्तिम मिति">Open Till</th>
+                <th scope="col" data-en="Schedule / Syllabus" data-ne="कार्यतालिका / पाठ्यक्रम">Schedule / Syllabus</th>
                 <th scope="col" data-en="Notice" data-ne="सूचना">Notice</th>
+                <th scope="col" data-en="Results" data-ne="नतिजा">Results</th>
               </tr>
             </thead>
             <tbody id="vacancies-table-body">
-              <tr><td class="vacancies-message" colspan="5">Loading vacancies...</td></tr>
+              <tr><td class="vacancies-message" colspan="7">Loading vacancies...</td></tr>
             </tbody>
           </table>
         </div>

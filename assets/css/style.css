@@ -2360,6 +2360,32 @@ option {
 		color: #52635a;
 }
 
+.vacancy-filters {
+		display: flex;
+		gap: 0.6rem;
+		flex-wrap: wrap;
+		margin-top: 1.25rem;
+}
+
+.vacancy-filter {
+		padding: 0.65rem 1rem;
+		border: 1px solid #dce8df;
+		border-radius: 6px;
+		background: #ffffff;
+		color: #06592e;
+		font: inherit;
+		font-weight: 700;
+		cursor: pointer;
+}
+
+.vacancy-filter.active,
+.vacancy-filter:hover,
+.vacancy-filter:focus-visible {
+		border-color: #06592e;
+		background: #06592e;
+		color: #ffffff;
+}
+
 .vacancy-table-wrap {
 		width: 100%;
 		max-width: 100%;
@@ -2374,7 +2400,7 @@ option {
 
 .vacancy-table {
 		width: 100%;
-		min-width: 680px;
+		min-width: 820px;
 		border-collapse: collapse;
 		text-align: left;
 }
@@ -2447,8 +2473,7 @@ option {
 
 @media (max-width: 600px) {
 		.vacancy-table {
-				min-width: 0;
-				table-layout: fixed;
+				min-width: 760px;
 				font-size: 0.75rem;
 		}
 
@@ -2457,12 +2482,6 @@ option {
 				padding: 0.65rem 0.35rem;
 				overflow-wrap: anywhere;
 		}
-
-		.vacancy-table th:nth-child(1) { width: 20%; }
-		.vacancy-table th:nth-child(2) { width: 24%; }
-		.vacancy-table th:nth-child(3),
-		.vacancy-table th:nth-child(4) { width: 20%; }
-		.vacancy-table th:nth-child(5) { width: 16%; }
 
 		.vacancy-notice-link {
 				padding: 0.4rem 0.35rem;
