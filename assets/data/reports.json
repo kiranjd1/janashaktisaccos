@@ -161,6 +161,33 @@
       "thumbnail": "assets/uploads/reports/monthly/2083-05-bhadra.jpg",
       "file_type": "jpg",
       "publish_date": "2026-09-24"
+    },
+    		{
+      "id": "m208306",
+      "title": "Ashoj, 2083",
+      "title_np": "असोज, २०८३",
+      "file_path": "assets/uploads/reports/monthly/2083-06-ashoj.jpg",
+      "thumbnail": "assets/uploads/reports/monthly/2083-06-ashoj.jpg",
+      "file_type": "jpg",
+      "publish_date": "2026-10-27"
+    },
+		{
+      "id": "m208307",
+      "title": "Kartik, 2083",
+      "title_np": "कार्तिक, २०८३",
+      "file_path": "assets/uploads/reports/monthly/2083-07-kartik.jpg",
+      "thumbnail": "assets/uploads/reports/monthly/2083-07-kartik.jpg",
+      "file_type": "jpg",
+      "publish_date": "2026-11-26"
+    },
+		{
+      "id": "m208308",
+      "title": "Mangsir, 2083",
+      "title_np": "मंसिर, २०८३",
+      "file_path": "assets/uploads/reports/monthly/2083-08-mangsir.jpg",
+      "thumbnail": "assets/uploads/reports/monthly/2083-08-mangsir.jpg",
+      "file_type": "jpg",
+      "publish_date": "2026-12-19"
     }
   ],
   "quarterly": [
@@ -183,6 +210,15 @@
       "thumbnail": "assets/uploads/pdf-thumbnails/annual-2080-81.jpg",
       "file_type": "pdf",
       "publish_date": "2024-08-01"
+    },
+    {
+      "id": "a2",
+      "title": "Annual Report, 2082/83",
+      "title_np": "वार्षिक प्रतिवेदन, २०८२/८३",
+      "file_path": "assets/uploads/reports/annual/agm-12-2083.pdf",
+      "thumbnail": "assets/uploads/pdf-thumbnails/annual-2080-81.jpg",
+      "file_type": "pdf",
+      "publish_date": "2026-12-02"
     }
   ]
 }

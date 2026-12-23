@@ -83,12 +83,12 @@
   {
     "id": 7,
     "category": "notice",
-    "publish_date": "2026-10-27",
+    "publish_date": "2026-12-19",
     "headline": "Organizational Status Update for Members",
     "headline_ne": "सदस्यहरूलाई संस्थागत अवस्थाको जानकारी",
     "summary": "Monthly organizational status and operational progress details have been published for members.",
     "summary_ne": "सदस्यहरूका लागि मासिक संस्थागत अवस्था तथा सञ्चालन प्रगति विवरण प्रकाशित गरिएको छ।",
-    "link": "assets/uploads/reports/monthly/2083-06-ashwin.jpg",
+    "link": "assets/uploads/reports/monthly/2083-08-mangsir.jpg",
     "link_type": "file",
     "file_type": "jpg"
   },
@@ -116,7 +116,7 @@
     "link_type": "file",
     "file_type": "jpg"
   },
-  	{
+  {
     "id": 10,
     "category": "notice",
     "publish_date": "2026-10-31",
@@ -127,5 +127,29 @@
     "link": "assets/uploads/vacancy/Vacancy_2083_20830714.pdf",
     "link_type": "file",
     "file_type": "pdf"
+  },
+  {
+    "id": 11,
+    "category": "notice",
+    "publish_date": "2026-11-12",
+    "headline": "Annual General Meeting 2083",
+    "headline_ne": "वार्षिक साधारण सभा २०८३",
+    "summary": "All concerned are hereby informed about the upcoming 12th Annual General Meeting (AGM) of the organization.",
+    "summary_ne": "संस्थाको १२ औँ वार्षिक साधारण सभा सम्पन्न हुने बारे सम्बन्धित सम्पूर्णमा जानकारी गराइन्छ।",
+    "link": "assets/uploads/notices/12th_AGM_Notice.jpg",
+    "link_type": "file",
+    "file_type": "jpg"
+  },
+  {
+    "id": 12,
+    "category": "notice",
+    "publish_date": "2026-12-23",
+    "headline": "Udhauli Parva Holiday",
+    "headline_ne": "उधौली पर्व विदा",
+    "summary": "All our offices will remain closed on the announced holiday date.",
+    "summary_ne": "घोषित विदा मितिमा हाम्रा सम्पूर्ण कार्यालयहरू बन्द रहने जानकारी गराइन्छ।",
+    "link": "assets/uploads/notices/Holiday_Notice_20830908.jpeg",
+    "link_type": "file",
+    "file_type": "jpg"
   }
 ]

@@ -55,9 +55,13 @@ function renderReports(category) {
     const iconClass = isPdf ? 'fas fa-file-pdf' : 'fas fa-file-image';
     const filePath = report.file_path;
     const fileType = report.file_type;
+    const cardStart = isPdf
+      ? `<a class="report-item" href="${filePath}" target="_blank" rel="noopener noreferrer">`
+      : `<div class="report-item" onclick="openReportModal('${filePath}', '${fileType}')">`;
+    const cardEnd = isPdf ? '</a>' : '</div>';
 
     return `
-      <div class="report-item" onclick="openReportModal('${filePath}', '${fileType}')">
+      ${cardStart}
         <img src="${thumb}" alt="${report.title}" class="report-image" loading="lazy"
              onerror="this.src='assets/images/pdf-placeholder.jpg'">
         <div class="report-caption">
@@ -69,7 +73,7 @@ function renderReports(category) {
             <p class="report-date">${formatDate(report.publish_date)}</p>
           </div>
         </div>
-      </div>
+      ${cardEnd}
     `;
   }).join('');
 }
